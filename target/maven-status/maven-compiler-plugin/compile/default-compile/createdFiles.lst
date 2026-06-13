@@ -1,0 +1,16 @@
+com\veterinaria\controllers\SecurityConfig.class
+com\veterinaria\repositories\RazaRepository.class
+com\veterinaria\controllers\RazaController.class
+com\veterinaria\VeterinariaApplication.class
+com\veterinaria\controllers\MascotaController.class
+com\veterinaria\repositories\MascotaRepository.class
+com\veterinaria\controllers\DashboardController.class
+com\veterinaria\controllers\EstadisticasController.class
+com\veterinaria\services\UsuarioService.class
+com\veterinaria\services\RazaService.class
+com\veterinaria\services\MascotaService.class
+com\veterinaria\entities\Raza.class
+com\veterinaria\entities\Mascota.class
+com\veterinaria\controllers\AuthController.class
+com\veterinaria\entities\Usuario.class
+com\veterinaria\repositories\UsuarioRepository.class

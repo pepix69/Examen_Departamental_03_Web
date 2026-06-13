@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas | VetCare</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/vendors/bootstrap-icons/bootstrap-icons.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="admin-shell">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <th:block th:replace="~{layout :: sidebar('estadisticas')}"></th:block>
+
+  <div class="admin-main">
+    <th:block th:replace="~{layout :: navbar}"></th:block>
+
+    <div class="admin-content">
+      <div class="content-header">
+        <h1 class="content-title">Estadísticas</h1>
+        <p class="content-subtitle">Análisis del sistema veterinario</p>
+      </div>
+
+      <!-- Resumen -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card">
+            <div class="metric-icon" style="background:linear-gradient(135deg,#2563eb,#0f766e)">
+              <i class="bi bi-emoji-smile fs-4 text-white"></i>
+            </div>
+            <div>
+              <div class="metric-value" th:text="${totalMascotas}">0</div>
+              <div class="metric-label">Total Mascotas</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card">
+            <div class="metric-icon" style="background:linear-gradient(135deg,#0f766e,#065f46)">
+              <i class="bi bi-tags fs-4 text-white"></i>
+            </div>
+            <div>
+              <div class="metric-value" th:text="${totalRazas}">0</div>
+              <div class="metric-label">Razas Registradas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficas -->
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header">
+              <span class="fw-semibold"><i class="bi bi-bar-chart-fill me-2 text-primary"></i>Mascotas por Raza</span>
+            </div>
+            <div class="card-body">
+              <canvas id="chartRaza" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header">
+              <span class="fw-semibold"><i class="bi bi-pie-chart-fill me-2 text-success"></i>Distribución de Edades</span>
+            </div>
+            <div class="card-body">
+              <canvas id="chartEdad" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de datos -->
+      <div class="card shadow-sm mt-4">
+        <div class="card-header">
+          <span class="fw-semibold"><i class="bi bi-table me-2"></i>Detalle por Raza</span>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr><th>Raza</th><th class="text-end">Cantidad de Mascotas</th></tr>
+              </thead>
+              <tbody>
+                <tr th:each="entry : ${porRaza}">
+                  <td th:text="${entry.key}"></td>
+                  <td class="text-end">
+                    <span class="badge bg-primary rounded-pill" th:text="${entry.value}"></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<th:block th:replace="~{layout :: scripts}"></th:block>
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+  const razaLabels = /*[[${razaLabels}]]*/ '[]';
+  const razaData   = /*[[${razaData}]]*/ '[]';
+  const edadLabels = /*[[${edadLabels}]]*/ '[]';
+  const edadData   = /*[[${edadData}]]*/ '[]';
+
+  const colors = ['#2563eb','#0f766e','#d97706','#7c3aed','#dc2626','#059669'];
+
+  // Gráfica de barras - razas
+  new Chart(document.getElementById('chartRaza'), {
+    type: 'bar',
+    data: {
+      labels: JSON.parse(razaLabels),
+      datasets: [{
+        label: 'Mascotas',
+        data: JSON.parse(razaData),
+        backgroundColor: colors,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+
+  // Gráfica de dona - edades
+  new Chart(document.getElementById('chartEdad'), {
+    type: 'doughnut',
+    data: {
+      labels: JSON.parse(edadLabels),
+      datasets: [{
+        data: JSON.parse(edadData),
+        backgroundColor: colors,
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title} + ' | VetCare'">VetCare</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/vendors/bootstrap-icons/bootstrap-icons.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<!-- SIDEBAR -->
+<aside th:fragment="sidebar(active)" class="admin-sidebar" id="adminSidebar" aria-label="Navegación principal">
+  <div class="sidebar-header">
+    <a class="brand-mark" th:href="@{/dashboard}">
+      <span class="brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+      <span class="brand-copy">
+        <span class="brand-title">VetCare</span>
+        <span class="brand-subtitle">Gestión Veterinaria</span>
+      </span>
+    </a>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-link" th:classappend="${active == 'dashboard'} ? 'active'" th:href="@{/dashboard}">
+      <span class="nav-icon"><i class="bi bi-speedometer2"></i></span>
+      <span class="nav-text">Dashboard</span>
+    </a>
+    <a class="nav-link" th:classappend="${active == 'mascotas'} ? 'active'" th:href="@{/mascotas}">
+      <span class="nav-icon"><i class="bi bi-emoji-smile"></i></span>
+      <span class="nav-text">Mascotas</span>
+    </a>
+    <a class="nav-link" th:classappend="${active == 'razas'} ? 'active'" th:href="@{/razas}">
+      <span class="nav-icon"><i class="bi bi-tags"></i></span>
+      <span class="nav-text">Razas</span>
+    </a>
+    <a class="nav-link" th:classappend="${active == 'estadisticas'} ? 'active'" th:href="@{/estadisticas}">
+      <span class="nav-icon"><i class="bi bi-bar-chart-line"></i></span>
+      <span class="nav-text">Estadísticas</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-user">
+    <div class="avatar-placeholder d-flex align-items-center justify-content-center rounded-circle bg-primary text-white"
+         style="width:40px;height:40px;font-size:1.1rem;">
+      <i class="bi bi-person-fill"></i>
+    </div>
+    <span sec:authentication="name">Usuario</span>
+    <small>Sesión activa</small>
+  </div>
+
+  <div class="sidebar-footer">
+    <span class="status-dot"></span>
+    <span class="sidebar-footer-text">Sistema en línea</span>
+  </div>
+</aside>
+
+<!-- NAVBAR -->
+<nav th:fragment="navbar" class="navbar admin-navbar navbar-expand bg-white">
+  <div class="container-fluid px-3 px-lg-4">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <span class="text-muted small d-none d-md-inline" sec:authentication="name"></span>
+      <a th:href="@{/auth/logout}" class="btn btn-sm btn-outline-danger">
+        <i class="bi bi-box-arrow-right me-1"></i>Salir
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- SCRIPTS -->
+<div th:fragment="scripts">
+  <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+  <script th:src="@{/js/main.js}"></script>
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</div>
+</html>
