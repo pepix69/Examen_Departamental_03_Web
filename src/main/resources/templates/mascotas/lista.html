@@ -70,11 +70,13 @@
                   <td class="text-muted small" th:text="${m.observaciones ?: '—'}"></td>
                   <td class="text-center">
                     <button class="btn btn-sm btn-primary me-1"
-                            th:onclick="'abrirEditar(' + ${m.id} + ')'">
+                            th:attr="onclick=|abrirEditar(${m.id})|">
                       <i class="bi bi-pencil-fill"></i>
                     </button>
                     <button class="btn btn-sm btn-danger"
-                            th:onclick="'confirmarEliminar(' + ${m.id} + ', \'' + ${m.nombre} + '\')'">
+                            th:data-id="${m.id}"
+                            th:data-nombre="${m.nombre}"
+                            onclick="confirmarEliminarDesdeBoton(this)">
                       <i class="bi bi-trash-fill"></i>
                     </button>
                   </td>
@@ -215,6 +217,14 @@ $(document).ready(function () {
     });
   });
 });
+
+function confirmarEliminarDesdeBoton(btn) {
+    const id = btn.dataset.id;
+    const nombre = btn.dataset.nombre;
+
+    confirmarEliminar(id, nombre);
+}
+
 
 // ---- Crear mascota con Fetch ----
 function crearMascota() {

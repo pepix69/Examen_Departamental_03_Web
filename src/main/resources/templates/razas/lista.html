@@ -55,11 +55,14 @@
                   <td class="text-muted small" th:text="${r.descripcion ?: '—'}"></td>
                   <td class="text-center">
                     <button class="btn btn-sm btn-primary me-1"
-                            th:onclick="'abrirEditar(' + ${r.id} + ')'">
+                            th:data-id="${r.id}"
+                            onclick="abrirEditarDesdeBoton(this)">
                       <i class="bi bi-pencil-fill"></i>
                     </button>
                     <button class="btn btn-sm btn-danger"
-                            th:onclick="'confirmarEliminar(' + ${r.id} + ', \'' + ${r.nombre} + '\')'">
+                            th:data-id="${r.id}"
+                            th:data-nombre="${r.nombre}"
+                            onclick="confirmarEliminarDesdeBoton(this)">
                       <i class="bi bi-trash-fill"></i>
                     </button>
                   </td>
@@ -171,6 +174,17 @@ $(document).ready(function () {
     });
   });
 });
+
+function abrirEditarDesdeBoton(btn) {
+  abrirEditar(btn.dataset.id);
+}
+
+function confirmarEliminarDesdeBoton(btn) {
+  const id = btn.dataset.id;
+  const nombre = btn.dataset.nombre;
+
+  confirmarEliminar(id, nombre);
+}
 
 function crearRaza() {
   const body = { nombre: $('#aNombre').val().trim(), descripcion: $('#aDesc').val().trim() };
